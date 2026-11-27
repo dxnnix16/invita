@@ -6,10 +6,10 @@
 <title>INVITÁ — Lo importante es la gente</title>
 <meta name="description" content="El marketplace de aventuras verificadas en Guatemala. Volcanes, vuelos, lagos, selva y cultura con los mejores anfitriones locales.">
 <meta name="theme-color" content="#0F172A">
-<link rel="preload" href="fonts/times-new-normal.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/times-new-normal.ttf?v=2" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/relationship.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
 <body data-el="fuego">
 
@@ -22,8 +22,6 @@
   <div class="intro-cortina"></div>
 </div>
 
-<div class="cursor" aria-hidden="true"><span class="cursor-txt"></span></div>
-
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <a href="#inicio" class="logo" aria-label="INVITÁ, inicio">INVIT<span class="logo-a">A<i class="tilde"></i></span></a>
@@ -32,11 +30,10 @@
     <a href="#elementos">Los 5 Elementos</a>
     <a href="#como">Cómo funciona</a>
     <a href="#anfitriones">Anfitriones</a>
-    <span class="nav-indicador" aria-hidden="true"></span>
   </nav>
   <div class="nav-acciones">
     <a href="#unite" class="btn btn-ghost">Publicá tu experiencia</a>
-    <button class="btn btn-dark magnetic" data-toast="El inicio de sesión llega pronto.">Iniciar sesión</button>
+    <button class="btn btn-dark" data-toast="El inicio de sesión llega pronto.">Iniciar sesión</button>
     <button class="nav-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -58,12 +55,8 @@
 
     <div class="hero-contenido">
       <p class="eyebrow eyebrow-claro"><span class="punto"></span>El marketplace de aventuras verificadas en Guatemala</p>
-      <h1 class="hero-titulo" data-split>
-        Alguien ya planeó
-        <span class="h-pill" aria-hidden="true">
-          <img src="img/momento7.webp" alt=""><img src="img/momento1.webp" alt=""><img src="img/momento4.webp" alt=""><img src="img/momento3.webp" alt=""><img src="img/momento2.webp" alt="">
-        </span>
-        la aventura. <br><em>Vos solo llegá.</em>
+      <h1 class="hero-titulo" data-reveal>
+        Alguien ya planeó la aventura. <br><em>Vos solo llegá.</em>
       </h1>
       <p class="hero-sub" data-reveal style="--d:.5s">Desde amaneceres en volcanes y house parties en lancha, hasta vuelos en parapente y rutas ocultas. Conectate con los mejores guías locales y viví Guatemala acompañado.</p>
 
@@ -92,7 +85,7 @@
             <button type="button">Voy solo</button><button type="button" class="on">En pareja</button><button type="button">Con la mara</button>
           </div>
         </div>
-        <button type="submit" class="btn btn-naranja btn-buscar magnetic">
+        <button type="submit" class="btn btn-naranja btn-buscar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           Buscar aventura
         </button>
@@ -119,23 +112,13 @@
   </div>
 </section>
 
-<!-- ============ MARQUESINA ============ -->
-<div class="marquesina" aria-hidden="true">
-  <div class="marq-pista">
-    <span>Fuego</span><i class="marq-ico" style="--c:#F97316">✦</i><span>Aire</span><i class="marq-ico" style="--c:#38BDF8">✦</i><span>Agua</span><i class="marq-ico" style="--c:#0284C7">✦</i><span>Tierra</span><i class="marq-ico" style="--c:#10B981">✦</i><span>Éter</span><i class="marq-ico" style="--c:#8B5CF6">✦</i>
-  </div>
-</div>
-
 <!-- ============ MANIFIESTO ============ -->
 <section class="manifiesto" id="manifiesto">
   <span class="etiqueta" data-reveal>Manifiesto</span>
   <p class="manif-texto" id="manifTexto">
-    En INVITÁ creemos que el destino es solo la excusa. Podés subir el volcán más alto
-    <span class="manif-img"><img src="img/acatenango.webp" alt=""></span>
-    lanzarte en paracaídas o navegar en lancha al atardecer
-    <span class="manif-img"><img src="img/atitlan.webp" alt=""></span>
+    En INVITÁ creemos que el destino es solo la excusa. Podés subir el volcán más alto,
+    lanzarte en paracaídas o navegar en lancha al atardecer,
     pero lo que realmente hace inolvidable la historia son las personas con las que la compartís
-    <span class="manif-img"><img src="img/rostromaya2.webp" alt=""></span>
     y los anfitriones locales que te guían.
   </p>
   <p class="manif-firma" data-reveal>Porque al final, <em>lo importante es la gente.</em></p>
@@ -160,7 +143,7 @@
         <p class="el-desc" id="elDesc"></p>
         <ul class="el-acts" id="elActs"></ul>
         <div class="el-cta">
-          <a href="#explora" class="btn btn-claro magnetic" id="elBtn">Ver experiencias</a>
+          <a href="#explora" class="btn btn-claro" id="elBtn">Ver experiencias</a>
           <span class="el-cuenta" id="elCuenta"></span>
         </div>
       </div>
@@ -180,7 +163,7 @@
 <section class="experiencias" id="explora">
   <div class="sec-cabeza">
     <span class="etiqueta" data-reveal>Salidas abiertas</span>
-    <h2 class="sec-titulo" data-split>Tu próxima historia <em>ya tiene fecha.</em></h2>
+    <h2 class="sec-titulo" data-reveal>Tu próxima historia <em>ya tiene fecha.</em></h2>
     <p class="sec-sub" data-reveal>Experiencias curadas, anfitriones verificados y salidas grupales a las que te podés sumar aunque vayas solo.</p>
   </div>
   <div class="filtros" id="filtros" role="tablist" data-reveal>
@@ -199,7 +182,7 @@
 <section class="gente" id="como">
   <div class="sec-cabeza">
     <span class="etiqueta" data-reveal>Por qué INVITÁ</span>
-    <h2 class="sec-titulo" data-split>El destino es la excusa. <br><em>Lo importante es la gente.</em></h2>
+    <h2 class="sec-titulo" data-reveal>El destino es la excusa. <br><em>Lo importante es la gente.</em></h2>
     <p class="sec-sub" data-reveal>No vendemos paquetes turísticos fríos. Creamos el espacio seguro para que conozcás gente nueva, compartás con tus amigos y te dejés guiar por expertos locales.</p>
   </div>
 
@@ -230,7 +213,7 @@
       <ol class="custodia">
         <li><i></i>Pagás</li><li><i></i>INVITÁ resguarda</li><li><i></i>Vivís la aventura</li><li><i></i>El anfitrión recibe</li>
       </ol>
-      <button class="btn btn-dark btn-sm magnetic" data-abrir-reserva="acatenango">Probar una reserva <span>→</span></button>
+      <button class="btn btn-dark btn-sm" data-abrir-reserva="acatenango">Probar una reserva <span>→</span></button>
     </article>
 
     <article class="b-card b-stat" data-reveal style="--d:.3s">
@@ -254,7 +237,7 @@
 <section class="pasos">
   <div class="sec-cabeza">
     <span class="etiqueta" data-reveal>Cómo funciona</span>
-    <h2 class="sec-titulo" data-split>Tres pasos <em>y ya estás en ruta.</em></h2>
+    <h2 class="sec-titulo" data-reveal>Tres pasos <em>y ya estás en ruta.</em></h2>
   </div>
   <div class="pasos-cont">
     <svg class="sendero" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
@@ -275,7 +258,7 @@
   <div class="anf-cabeza">
     <div>
       <span class="etiqueta" data-reveal>¿Con quién vas?</span>
-      <h2 class="sec-titulo sec-titulo-izq" data-split>Guías que ya conocen <em>el camino de regreso.</em></h2>
+      <h2 class="sec-titulo sec-titulo-izq" data-reveal>Guías que ya conocen <em>el camino de regreso.</em></h2>
     </div>
     <div class="anf-flechas">
       <button class="flecha" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -309,16 +292,16 @@
   <div class="b2b-panel">
     <div class="b2b-texto">
       <span class="etiqueta etiqueta-clara" data-reveal>Para guías y agencias</span>
-      <h2 class="sec-titulo sec-titulo-izq" data-split>¿Tenés una ruta increíble? <em>Llená tus cupos sin perseguir clientes.</em></h2>
+      <h2 class="sec-titulo sec-titulo-izq" data-reveal>¿Tenés una ruta increíble? <em>Llená tus cupos sin perseguir clientes.</em></h2>
       <p data-reveal>Unite a INVITÁ como Anfitrión Pionero. Nosotros ponemos la plataforma, los pagos seguros y a los exploradores; vos te enfocás en guiar y hacer lo que mejor sabés.</p>
       <ul class="b2b-lista">
         <li data-reveal><span>01</span>Cobros automatizados</li>
         <li data-reveal style="--d:.1s"><span>02</span>Perfil verificado con el logo de tu agencia</li>
         <li data-reveal style="--d:.2s"><span>03</span>Cero costos fijos: solo ganamos cuando vos vendés</li>
       </ul>
-      <button class="btn btn-naranja magnetic" data-toast="¡Gracias! Pronto abrimos las postulaciones de Anfitriones Pioneros.">Postularme como Anfitrión <span>→</span></button>
+      <button class="btn btn-naranja" data-toast="¡Gracias! Pronto abrimos las postulaciones de Anfitriones Pioneros.">Postularme como Anfitrión <span>→</span></button>
     </div>
-    <div class="b2b-tablero" data-reveal="sube">
+    <div class="b2b-tablero" data-reveal>
       <div class="tab-top"><span class="tab-logo"><img src="img/alatorre-logo.png" alt=""></span><div><b>A La Torre GT</b><small>Panel de anfitrión</small></div><span class="sello sello-verde sello-sm">Verificado</span></div>
       <div class="tab-salida">
         <small>Próxima salida</small>
@@ -343,8 +326,8 @@
 <section class="cierre">
   <div class="cierre-img" id="cierreImg"><img src="img/santamaria2.webp" alt="Exploradora sobre un mar de nubes en el Volcán Santa María"></div>
   <div class="cierre-txt">
-    <h2 data-split>Las mejores historias no se cuentan en la oficina. <em>Armá tu plan hoy.</em></h2>
-    <a href="#explora" class="btn btn-naranja btn-lg magnetic" data-reveal>Explorar todas las experiencias <span>→</span></a>
+    <h2 data-reveal>Las mejores historias no se cuentan en la oficina. <em>Armá tu plan hoy.</em></h2>
+    <a href="#explora" class="btn btn-naranja btn-lg" data-reveal>Explorar todas las experiencias <span>→</span></a>
   </div>
 </section>
 </main>
@@ -386,10 +369,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/datos.js"></script>
-<script src="js/elementos.js"></script>
-<script src="js/reserva.js"></script>
-<script src="js/main.js"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/elementos.js?v=2"></script>
+<script src="js/reserva.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>

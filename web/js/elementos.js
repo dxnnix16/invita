@@ -13,7 +13,7 @@ const ElLienzo = (() => {
   function construir() {
     const area = W * H;
     // Fuego: brasas
-    st.brasas = Array.from({ length: Math.round(Math.min(170, area / 7000)) }, () => nuevaBrasa(true));
+    st.brasas = Array.from({ length: Math.round(Math.min(110, area / 9000)) }, () => nuevaBrasa(true));
     // Aire: rachas
     st.rachas = Array.from({ length: Math.round(Math.min(70, W / 22)) }, () => nuevaRacha(true));
     st.nieblas = Array.from({ length: 6 }, () => ({ x: rnd(0, W), y: rnd(H * .1, H * .9), r: rnd(160, 380), v: rnd(.05, .18) }));
@@ -26,7 +26,7 @@ const ElLienzo = (() => {
       { x: W * .62, y: H * 1.02, k: 11, s: rnd(0, 9) }
     ];
     // Éter: estrellas
-    st.estrellas = Array.from({ length: Math.round(Math.min(220, area / 5000)) }, (_, i) => ({
+    st.estrellas = Array.from({ length: Math.round(Math.min(160, area / 7000)) }, (_, i) => ({
       x: rnd(0, W), y: rnd(0, H), r: rnd(.3, 1.5), f: rnd(0, 6.28), v: rnd(.6, 2), brillante: i < 46,
       dx: rnd(-.06, .06), dy: rnd(-.04, .04)
     }));
@@ -138,7 +138,7 @@ const ElLienzo = (() => {
 
   function medir() {
     const r = cv.getBoundingClientRect();
-    W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 1.5);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     construir();
@@ -186,10 +186,9 @@ function iniciarElementos() {
     const b = ev.target.closest('button'); if (!b) return;
     const i = +b.dataset.i, total = sec.offsetHeight - innerHeight;
     const y = sec.offsetTop + total * ((i + .5) / ELEMENTOS.length);
-    window.lenis ? window.lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
+    scrollTo({ top: y, behavior: 'smooth' });
   });
 
-  const letras = txt => [...txt].map((l, i) => `<span class="letra" style="--i:${i}">${l}</span>`).join('');
   const conCaminos = svg => svg.replace(/<(path|circle)/g, '<$1 pathLength="1"');
 
   function capa(src, forma, alt) {
@@ -224,7 +223,7 @@ function iniciarElementos() {
     const viejo = nombre.querySelector('.nombre-ola');
     if (viejo && !reducido) { viejo.classList.add(dir > 0 ? 'sale-arriba' : 'sale-abajo'); }
     const entrar = () => {
-      nombre.innerHTML = `<span class="nombre-ola ${dir > 0 ? 'entra-abajo' : 'entra-arriba'}">${letras(e.nombre)}</span>`;
+      nombre.innerHTML = `<span class="nombre-ola ${dir > 0 ? 'entra-abajo' : 'entra-arriba'}">${e.nombre}</span>`;
       ico.innerHTML = conCaminos(ICONOS[e.id]);
       num.textContent = String(i + 1).padStart(2, '0');
     };
@@ -243,11 +242,11 @@ function iniciarElementos() {
       cuenta.textContent = `${n} salida${n === 1 ? '' : 's'} abierta${n === 1 ? '' : 's'}`;
       chip.querySelector('span').textContent = e.protocolo;
       bloque.forEach(b => b.classList.remove('cambiando'));
-    }, primera || reducido ? 0 : 380);
+    }, primera || reducido ? 0 : 260);
 
     riel.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('pasado', k < i); });
 
-    setTimeout(() => { ocupado = false; if (cola !== null && cola !== actual) { const c = cola; cola = null; mostrar(c); } else cola = null; }, primera ? 50 : 820);
+    setTimeout(() => { ocupado = false; if (cola !== null && cola !== actual) { const c = cola; cola = null; mostrar(c); } else cola = null; }, primera ? 50 : 560);
   }
 
   function alScroll() {

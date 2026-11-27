@@ -41,14 +41,12 @@ const Reserva = (() => {
     ultimoFoco = document.activeElement;
     rv.classList.add('abierto'); rv.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('sin-scroll');
-    window.lenis && window.lenis.stop();
     ir(1);
     setTimeout(() => rv.querySelector('.rv-cerrar').focus(), 400);
   }
   function cerrar() {
     rv.classList.remove('abierto'); rv.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('sin-scroll');
-    window.lenis && window.lenis.start();
     if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
   }
 
