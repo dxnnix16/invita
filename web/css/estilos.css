@@ -126,33 +126,32 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 700; letter-spacing: -.0
 .menu-movil a { font-size: 19px; font-weight: 600; padding: 12px 0; border-bottom: 1px solid var(--linea); }
 
 /* =====================================================================
-   HERO — simple: título, una frase, un botón, una foto
+   HERO — título centrado y buscador grande (estilo marketplace)
    ===================================================================== */
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 5vw, 80px); align-items: center; padding: clamp(30px, 5vw, 70px) var(--pad) clamp(40px, 5vw, 70px); }
-.hero h1 { font-size: clamp(40px, 5vw, 74px); line-height: 1.02; margin: 0 0 22px; }
-.hero h1 .acento { display: inline-block; }
-.hero-txt > p { margin: 0 0 34px; max-width: 440px; font-size: 17px; color: var(--suave); }
-.hero-link { margin-left: 18px; font-size: 14.5px; font-weight: 600; color: var(--noche); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(15, 23, 42, .25); }
-.hero-link:hover { text-decoration-color: var(--terracota); }
-.hero-foto { margin: 0; height: min(600px, calc(100svh - 170px)); min-height: 460px; border-radius: var(--r-xl); overflow: hidden; }
-.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+body { background: linear-gradient(180deg, #DCEEFC 0, #EEF6FD 280px, var(--fondo) 560px) no-repeat, var(--fondo); }
+.nav { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; transition: background .3s; }
+.nav.solida { background: rgba(243, 245, 248, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.hero { text-align: center; padding: clamp(60px, 9vw, 120px) var(--pad) clamp(50px, 7vw, 90px); }
+.hero h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; font-weight: 800; max-width: 900px; margin: 0 auto 34px; }
+.buscar { display: flex; align-items: center; gap: 10px; max-width: 760px; margin: 0 auto; padding: 8px 8px 8px 24px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 14px 40px -16px rgba(15, 23, 42, .25); }
+.buscar svg { width: 20px; height: 20px; color: var(--suave); flex: none; }
+.buscar input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: transparent; font-size: 16px; }
+.buscar input::placeholder { color: #94A3B8; }
+.buscar .btn { height: 52px; padding: 0 30px; font-size: 16px; font-weight: 700; }
 
-/* =====================================================================
-   BUSCADOR
-   ===================================================================== */
-.buscador { position: relative; z-index: 3; display: grid; grid-template-columns: 1.1fr 1fr 1.3fr auto; align-items: center; margin: 0; box-shadow: 0 20px 50px -30px rgba(15, 23, 42, .35); padding: 10px 10px 10px 4px; border-radius: var(--r-lg); background: #fff; }
-.bus-campo { position: relative; padding: 4px 20px; border-right: 1px solid var(--linea); min-width: 0; }
-.bus-campo:nth-child(3) { border-right: 0; }
-.bus-campo label { display: block; font-size: 12.5px; color: var(--suave); margin-bottom: 6px; }
-.bus-valor { display: flex; align-items: center; gap: 8px; height: 32px; width: 100%; font-size: 14.5px; font-weight: 500; text-align: left; }
-.bus-valor::after { content: ''; width: 7px; height: 7px; border: solid var(--suave); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-3px); margin-left: auto; }
-.bus-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--noche)); flex: none; }
-.bus-lista { position: absolute; left: 10px; top: calc(100% + 12px); width: 250px; list-style: none; margin: 0; padding: 6px; background: #fff; border-radius: var(--r-md); box-shadow: 0 20px 50px -15px rgba(15, 23, 42, .3); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: .2s var(--ease); z-index: 5; }
-.bus-lista.abierta { opacity: 1; transform: none; pointer-events: auto; }
-.bus-lista li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 14px; }
-.bus-lista li:hover { background: var(--superficie-2); }
-.bus-lista small { margin-left: auto; color: var(--suave); font-size: 12px; }
-.buscador > .btn { height: 52px; border-radius: 16px; padding: 0 26px; }
+/* ---------- Filas de tarjetas ---------- */
+.fila { padding: 0 var(--pad) 50px; }
+.fila-titulo { font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 18px; }
+.fila-pista { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 16px) / 6); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.fila-pista::-webkit-scrollbar { display: none; }
+.fila-card { scroll-snap-align: start; text-align: left; display: grid; gap: 10px; }
+.fila-card figure { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #dde3ea; }
+.fila-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.fila-card:hover img { transform: scale(1.05); }
+.fila-card b { font-size: 15px; font-weight: 700; }
+.fila-card small { display: block; font-size: 13px; color: var(--suave); margin-top: -8px; }
+.fila-card .punto-el { position: absolute; left: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; }
+.fila-card .punto-el svg { width: 18px; height: 18px; }
 
 /* =====================================================================
    NOSOTROS
@@ -490,16 +489,12 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 700; letter-spacing: -.0
 @media (max-width: 1100px) {
   .nav-menu { display: none; }
   .nav-burger { display: block; }
-  .buscador { grid-template-columns: 1fr 1fr; gap: 8px 0; }
-  .bus-campo:nth-child(2) { border-right: 0; }
-  .bus-campo:nth-child(3) { border-right: 1px solid var(--linea); }
   .grid-exp { grid-template-columns: 1fr 1fr; }
   .pasos { grid-template-columns: 1fr; }
   .valores { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-foto { height: 440px; min-height: 0; }
+  .fila-pista { grid-auto-columns: calc((100% - 3 * 16px) / 3.4); }
   .nosotros { grid-template-columns: 1fr; }
   .elementos { grid-template-columns: 1fr; }
   .el-izq { min-height: 0; }
@@ -512,13 +507,11 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 700; letter-spacing: -.0
 @media (max-width: 600px) {
   body { font-size: 15px; }
   .nav-acciones .btn, .nav-acciones .btn-circulo { display: none; }
-  .hero h1 { font-size: 38px; }
-  .hero-foto { height: 380px; }
-  .buscador { grid-template-columns: 1fr; padding: 8px; }
-  .bus-campo { border-right: 0 !important; border-bottom: 1px solid var(--linea); padding: 10px 8px; }
-  .bus-campo:nth-child(2) { display: none; }
+  .hero h1 { font-size: 34px; }
+  .buscar { padding-left: 16px; }
+  .buscar .btn { padding: 0 18px; }
+  .fila-pista { grid-auto-columns: 42%; gap: 12px; }
   .pills-sm { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .buscador > .btn { margin-top: 8px; }
   .collage figure { height: 160px; }
   .collage figure.ancha { height: 130px; }
   .valores { grid-template-columns: 1fr 1fr; }
@@ -542,3 +535,12 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 700; letter-spacing: -.0
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   [data-aparece] { opacity: 1; transform: none; }
 }
+
+.aviso-busqueda { margin: -12px var(--pad) 22px; font-size: 14px; color: var(--suave); }
+.aviso-busqueda b { color: var(--noche); }
+.aviso-busqueda button { color: var(--terracota-osc); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+#filaElementos { grid-auto-columns: calc((100% - 4 * 16px) / 5); }
+#filaElementos .fila-card figure { aspect-ratio: 1 / 1; }
+@media (max-width: 1100px) { #filaElementos { grid-auto-columns: calc((100% - 3 * 16px) / 3.4); } }
+@media (max-width: 600px) { #filaElementos { grid-auto-columns: 42%; } }

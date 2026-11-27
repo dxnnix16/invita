@@ -96,19 +96,58 @@
     const r = e.target.closest('[data-abrir-reserva]'); if (r) Reserva.abrir(r.dataset.abrirReserva);
   });
 
-  /* ---------- Buscador ---------- */
-  const busBtn = $('#busElBtn'), busLista = $('#busElLista'); let busEl = 'todos';
-  busBtn.addEventListener('click', () => { const ab = !busLista.classList.contains('abierta'); busLista.classList.toggle('abierta', ab); busBtn.setAttribute('aria-expanded', ab); });
-  busLista.addEventListener('click', e => {
-    const li = e.target.closest('li'); if (!li) return;
-    busEl = li.dataset.v;
-    $('#busElTxt').textContent = busEl === 'todos' ? 'Todos los elementos' : EL[busEl].nombre;
-    busBtn.style.setProperty('--c', busEl === 'todos' ? '' : EL[busEl].color);
-    busLista.classList.remove('abierta'); busBtn.setAttribute('aria-expanded', 'false');
+  /* ---------- Filas de tarjetas (por elemento y destinos) ---------- */
+  const irExplora = () => $('#explora').scrollIntoView({ behavior: 'smooth' });
+  $('#filaElementos').innerHTML = ELEMENTOS.map(e => {
+    const n = EXPERIENCIAS.filter(x => x.el.includes(e.id)).length;
+    return `<button class="fila-card" data-ir-el="${e.id}">
+      <figure style="--c:${e.color}"><img src="${FOTOS[e.id].fotos[0][0]}" alt="" loading="lazy"><span class="punto-el">${ICONOS[e.id]}</span></figure>
+      <b>${e.nombre}</b><small>${n} salida${n === 1 ? '' : 's'} abierta${n === 1 ? '' : 's'}</small>
+    </button>`;
+  }).join('');
+  const DESTINOS = [
+    ['Acatenango', 'Chimaltenango', 'img/acatenango.webp'],
+    ['Atitlán', 'Sololá', 'img/momento4.webp'],
+    ['Antigua', 'Sacatepéquez', 'img/momento2.webp'],
+    ['Semuc Champey', 'Alta Verapaz', 'img/momento3.webp'],
+    ['Tikal', 'Petén', 'img/momento6.webp'],
+    ['Pacaya', 'Escuintla', 'img/momento7.webp']
+  ];
+  $('#filaDestinos').innerHTML = DESTINOS.map(([n, d, img]) => `<button class="fila-card" data-ir-busqueda="${n}">
+      <figure><img src="${img}" alt="" loading="lazy"></figure><b>${n}</b><small>${d}</small></button>`).join('');
+
+  /* ---------- Búsqueda ---------- */
+  const EXTRA = { kayak: 'atitlán lago', boatparty: 'lago lancha fiesta', parapente: 'volar', avioneta: 'volar avión', antigua: 'comida gastronomía', tikal: 'mayas ruinas', semuc: 'agua río cuevas', acatenango: 'fuego camping', pacaya: 'lava' };
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const aviso = document.createElement('p'); aviso.className = 'aviso-busqueda'; aviso.hidden = true;
+  grid.before(aviso);
+  function buscar(q) {
+    const crudo = q.trim(); q = norm(crudo);
+    filtrar('todos');
+    if (!q) { aviso.hidden = true; return; }
+    let n = 0;
+    $$('.exp', grid).forEach((c, k) => {
+      const x = EXPERIENCIAS[k];
+      const texto = norm([x.titulo, x.lugar, x.anfitrion, x.el.map(e => EL[e].nombre).join(' '), EXTRA[x.id] || ''].join(' '));
+      const ok = q.split(/\s+/).every(p => texto.includes(p));
+      c.classList.toggle('oculta', !ok); if (ok) n++;
+    });
+    const t = document.createElement('b'); t.textContent = `«${crudo}»`;
+    aviso.hidden = false;
+    aviso.innerHTML = (n ? `${n} resultado${n === 1 ? '' : 's'} para ` : 'No encontramos salidas para ') + t.outerHTML + (n ? '' : ' todavía') + ' · <button type="button" data-limpiar>Ver todas</button>';
+  }
+  $('#buscar').addEventListener('submit', e => { e.preventDefault(); buscar($('#buscarTxt').value); irExplora(); });
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-ir-el]'); if (el) { aviso.hidden = true; filtrar(el.dataset.irEl); irExplora(); }
+    const d = e.target.closest('[data-ir-busqueda]'); if (d) { $('#buscarTxt').value = d.dataset.irBusqueda; buscar(d.dataset.irBusqueda); irExplora(); }
+    if (e.target.closest('[data-limpiar]')) { $('#buscarTxt').value = ''; buscar(''); }
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.bus-elemento')) { busLista.classList.remove('abierta'); busBtn.setAttribute('aria-expanded', 'false'); } });
-  $$('[data-grupo]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) $$('button', g).forEach(x => x.classList.toggle('on', x === b)); }));
-  $('#buscador').addEventListener('submit', e => { e.preventDefault(); filtrar(busEl); $('#explora').scrollIntoView({ behavior: 'smooth' }); });
+  filtros.addEventListener('click', () => { aviso.hidden = true; });
+
+  /* ---------- Menú con fondo al bajar ---------- */
+  const nav = $('#nav');
+  const navFondo = () => nav.classList.toggle('solida', scrollY > 20);
+  addEventListener('scroll', navFondo, { passive: true }); navFondo();
 
   /* ---------- Carrusel de anfitriones ---------- */
   const pista = $('#anfPista');

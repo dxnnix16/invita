@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F2F3F5">
 <link rel="preload" href="fonts/relationship.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css?v=7">
+<link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body data-el="fuego">
 
@@ -39,45 +39,27 @@
 </div>
 
 <main>
-<!-- ============ HERO ============ -->
+<!-- ============ HERO: título + buscador ============ -->
 <section class="hero" id="inicio">
-  <div class="hero-txt">
-    <h1>Alguien ya planeó la aventura. <em class="acento">Vos solo llegá.</em></h1>
-    <p>Conectate con los mejores guías locales y viví Guatemala acompañado.</p>
-    <div class="fila-btn">
-      <a href="#explora" class="btn btn-naranja btn-lg">Explorar aventuras</a>
-      <a href="#unite" class="hero-link">Soy guía o agencia</a>
-    </div>
-  </div>
-  <figure class="hero-foto">
-    <img src="img/fuego2.webp" alt="Exploradora celebrando en la cumbre del volcán" fetchpriority="high">
-  </figure>
+  <h1>Alguien ya planeó la aventura. <em class="acento">Vos solo llegá.</em></h1>
+  <form class="buscar" id="buscar" role="search" autocomplete="off">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="buscarTxt" type="search" placeholder="Buscá un volcán, lago o ruta" aria-label="Buscar experiencias">
+    <button type="submit" class="btn btn-naranja">Buscar</button>
+  </form>
 </section>
 
-<!-- ============ BUSCADOR ============ -->
-<form class="buscador" id="buscador" autocomplete="off" data-aparece>
-  <div class="bus-campo bus-elemento">
-    <label for="busElBtn">¿Qué elemento buscás?</label>
-    <button type="button" class="bus-valor" id="busElBtn" aria-haspopup="listbox" aria-expanded="false"><span class="bus-dot"></span><span id="busElTxt">Todos los elementos</span></button>
-    <ul class="bus-lista" id="busElLista" role="listbox">
-      <li role="option" data-v="todos"><span class="bus-dot" style="--c:#0F172A"></span>Todos</li>
-      <li role="option" data-v="fuego"><span class="bus-dot" style="--c:#F97316"></span>Fuego <small>Volcanes</small></li>
-      <li role="option" data-v="aire"><span class="bus-dot" style="--c:#38BDF8"></span>Aire <small>Vuelos</small></li>
-      <li role="option" data-v="agua"><span class="bus-dot" style="--c:#0284C7"></span>Agua <small>Lagos y ríos</small></li>
-      <li role="option" data-v="tierra"><span class="bus-dot" style="--c:#10B981"></span>Tierra <small>Rutas y selva</small></li>
-      <li role="option" data-v="eter"><span class="bus-dot" style="--c:#8B5CF6"></span>Éter <small>Cultura</small></li>
-    </ul>
-  </div>
-  <div class="bus-campo">
-    <label>¿Cuándo?</label>
-    <div class="pills pills-sm" data-grupo="cuando"><button type="button" class="on">Este finde</button><button type="button">Próximo mes</button></div>
-  </div>
-  <div class="bus-campo">
-    <label>¿Cuántos van?</label>
-    <div class="pills pills-sm" data-grupo="cuantos"><button type="button">Voy solo</button><button type="button" class="on">En pareja</button><button type="button">Con la mara</button></div>
-  </div>
-  <button type="submit" class="btn btn-naranja">Buscar aventura</button>
-</form>
+<!-- ============ FILA: POR ELEMENTO ============ -->
+<section class="fila" aria-labelledby="tFilaEl">
+  <h2 class="fila-titulo" id="tFilaEl">Explorá por elemento</h2>
+  <div class="fila-pista" id="filaElementos"></div>
+</section>
+
+<!-- ============ FILA: DESTINOS ============ -->
+<section class="fila" aria-labelledby="tFilaDest">
+  <h2 class="fila-titulo" id="tFilaDest">Destinos que la mara ama</h2>
+  <div class="fila-pista" id="filaDestinos"></div>
+</section>
 
 <!-- ============ NOSOTROS ============ -->
 <section class="nosotros" id="nosotros">
@@ -246,6 +228,6 @@
 
 <script src="js/datos.js?v=3"></script>
 <script src="js/reserva.js?v=3"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
