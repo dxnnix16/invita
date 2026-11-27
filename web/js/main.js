@@ -25,11 +25,11 @@
 
   /* ---------- Elementos: pestañas con fotos y fondo propio ---------- */
   const FOTOS = {
-    fuego:  { fondo: '#FFF4EC', fotos: [['img/momento7.webp', 'Volcán de Fuego'], ['img/fuego2.webp', 'Cumbre al amanecer'], ['img/acatenango.webp', 'Acatenango']] },
-    aire:   { fondo: '#EEF8FE', fotos: [['img/santamaria.webp', 'Sobre las nubes'], ['img/momento1.webp', 'Vuelo panorámico'], ['img/santamaria2.webp', 'Mirador de altura']] },
-    agua:   { fondo: '#EAF3FA', fotos: [['img/momento4.webp', 'Atardecer en Atitlán'], ['img/sanpedro.webp', 'San Pedro La Laguna'], ['img/atitlan.webp', 'En lancha']] },
-    tierra: { fondo: '#EDF8F2', fotos: [['img/momento3.webp', 'Semuc Champey'], ['img/rony1.webp', 'Bosque nuboso'], ['img/quemado.webp', 'Rutas ocultas']] },
-    eter:   { fondo: '#F3F0FD', fotos: [['img/momento2.webp', 'Antigua Guatemala'], ['img/momento6.webp', 'Tikal'], ['img/chuiraxamolo1.jpeg', 'Chuiraxamoló']] }
+    fuego:  { fondo: '#F97316', tinta: '#0F172A', fotos: [['img/momento7.webp', 'Volcán de Fuego'], ['img/fuego2.webp', 'Cumbre al amanecer'], ['img/acatenango.webp', 'Acatenango']] },
+    aire:   { fondo: '#38BDF8', tinta: '#0F172A', fotos: [['img/santamaria.webp', 'Sobre las nubes'], ['img/momento1.webp', 'Vuelo panorámico'], ['img/santamaria2.webp', 'Mirador de altura']] },
+    agua:   { fondo: '#0284C7', tinta: '#FFFFFF', fotos: [['img/momento4.webp', 'Atardecer en Atitlán'], ['img/sanpedro.webp', 'San Pedro La Laguna'], ['img/atitlan.webp', 'En lancha']] },
+    tierra: { fondo: '#10B981', tinta: '#0F172A', fotos: [['img/momento3.webp', 'Semuc Champey'], ['img/rony1.webp', 'Bosque nuboso'], ['img/quemado.webp', 'Rutas ocultas']] },
+    eter:   { fondo: '#8B5CF6', tinta: '#FFFFFF', fotos: [['img/momento2.webp', 'Antigua Guatemala'], ['img/momento6.webp', 'Tikal'], ['img/chuiraxamolo1.jpeg', 'Chuiraxamoló']] }
   };
   const sec = $('#elementos'), tabs = $('#elTabs'), info = $('#elInfo'), figs = $$('#elFotos figure');
   let actual = 0;
@@ -39,6 +39,7 @@
     const e = ELEMENTOS[actual], f = FOTOS[e.id];
     sec.style.setProperty('--el', e.color);
     sec.style.setProperty('--el-fondo', f.fondo);
+    sec.style.setProperty('--el-tinta', f.tinta);
     $$('button', tabs).forEach((b, k) => { b.classList.toggle('on', k === actual); b.setAttribute('aria-selected', k === actual); });
     const pintar = () => {
       $('#elEtiqueta').innerHTML = `${ICONOS[e.id]}${e.nombre}`;

@@ -6,9 +6,9 @@
 <title>INVITÁ — Lo importante es la gente</title>
 <meta name="description" content="El marketplace de aventuras verificadas en Guatemala. Volcanes, vuelos, lagos, selva y cultura con los mejores anfitriones locales.">
 <meta name="theme-color" content="#F2F3F5">
-<link rel="preload" href="fonts/times-new-normal.ttf?v=2" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/relationship.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css?v=4">
+<link rel="stylesheet" href="css/estilos.css?v=6">
 </head>
 <body data-el="fuego">
 
@@ -26,7 +26,7 @@
     <a href="#unite">Para guías</a>
   </nav>
   <div class="nav-acciones">
-    <a href="#explora" class="btn btn-dark">Reservar</a>
+    <a href="#explora" class="btn btn-naranja">Reservar</a>
     <a href="#explora" class="btn-circulo btn-circulo-dark" aria-label="Ver experiencias"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     <button class="nav-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -42,42 +42,30 @@
 <main>
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
-  <div class="hero-foto">
-    <img src="img/portada.webp" alt="Amanecer sobre un mar de nubes entre volcanes de Guatemala" fetchpriority="high">
-  </div>
-
-  <div class="hero-redes">
-    <span>Seguinos</span>
-    <div class="redes">
-      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor"/></svg></a>
-      <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/></svg></a>
-      <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg></a>
-      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4.5h-3a4 4 0 0 0-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1z"/></svg></a>
+  <div class="hero-txt">
+    <span class="chip"><i class="punto"></i>El marketplace de aventuras verificadas en Guatemala</span>
+    <h1>Alguien ya planeó la aventura. <em class="acento">Vos solo llegá.</em></h1>
+    <p>Desde amaneceres en volcanes y house parties en lancha, hasta vuelos en parapente y rutas ocultas. Conectate con los mejores guías locales y viví Guatemala acompañado.</p>
+    <div class="fila-btn">
+      <a href="#explora" class="btn btn-naranja btn-lg">Explorar aventuras</a>
+      <a href="#unite" class="btn btn-ghost btn-lg">Publicá tu experiencia</a>
+    </div>
+    <div class="prueba">
+      <div class="avatares"><img src="img/jef1.webp" alt=""><img src="img/natalia1.webp" alt=""><img src="img/pablo1.webp" alt=""><img src="img/rony1.webp" alt=""></div>
+      <p><b>4.9/5</b> calificación promedio<br><b>+1,200</b> exploradores ya salieron con nuestros anfitriones</p>
     </div>
   </div>
 
-  <aside class="hero-tarjeta">
-    <div class="ht-foto">
-      <img src="img/acatenango.webp" alt="Volcán Acatenango">
-      <button class="ht-detalle" data-abrir-reserva="acatenango">Detalles <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="hero-collage">
+    <figure class="hc hc-1"><img src="img/fuego2.webp" alt="Exploradora celebrando en la cumbre del volcán" fetchpriority="high"><span class="tag-el" style="--c:#F97316">Fuego · Acatenango</span></figure>
+    <figure class="hc hc-2"><img src="img/rostromaya2.webp" alt="Exploradores en el mirador Rostro Maya"><span class="tag-el" style="--c:#10B981">Tierra · Rostro Maya</span></figure>
+    <figure class="hc hc-3"><img src="img/momento4.webp" alt="Muelle en el Lago de Atitlán al atardecer"><span class="tag-el" style="--c:#0284C7">Agua · Atitlán</span></figure>
+    <div class="hero-anf">
+      <img src="img/alatorre-logo.png" alt="">
+      <div><b>A La Torre GT</b><small>Anfitrión Pionero · 4.9 ★</small></div>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
     </div>
-    <b>Próxima salida: Acatenango</b>
-    <p>Campamento con A La Torre GT este sábado. Reservá tu lugar antes de que se llene.</p>
-    <small><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.5 14c2.2.2 3.6 1.5 4 4"/></svg>quedan 3 cupos</small>
-  </aside>
-
-  <div class="hero-pie">
-    <div class="hero-texto">
-      <span class="chip-vidrio">Aventuras verificadas · Guatemala</span>
-      <h1>Alguien ya planeó la aventura.<br>Vos solo llegá.</h1>
-    </div>
-    <div class="hero-accion">
-      <p>Volcanes, vuelos, lagos, selva y cultura con los mejores guías locales. Porque al final, lo importante es la gente.</p>
-      <div class="fila-btn">
-        <a href="#explora" class="btn btn-blanco">Buscar aventura</a>
-        <a href="#explora" class="btn-circulo btn-circulo-blanco" aria-label="Ver experiencias"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-    </div>
+    <div class="hero-cupos"><b>¡Quedan 3 cupos!</b><small>Campamento este sábado</small><span class="barra"><i></i></span></div>
   </div>
 </section>
 
@@ -109,13 +97,13 @@
 <!-- ============ NOSOTROS ============ -->
 <section class="nosotros" id="nosotros">
   <div class="collage" data-aparece>
-    <figure><img src="img/rostromaya2.webp" alt="Exploradora en el mirador Rostro Maya" loading="lazy"></figure>
-    <figure><img src="img/fuego2.webp" alt="Exploradora celebrando en la cumbre" loading="lazy"></figure>
-    <figure class="ancha"><img src="img/atitlan.webp" alt="Lancha en el Lago de Atitlán" loading="lazy"></figure>
+    <figure><img src="img/quemado.webp" alt="Exploradores en la cima del Cerro Quemado" loading="lazy"></figure>
+    <figure><img src="img/chuiraxamolo1.jpeg" alt="Vista desde el mirador Chuiraxamoló" loading="lazy"></figure>
+    <figure class="ancha"><img src="img/toliman.webp" alt="Volcán Tolimán sobre el Lago de Atitlán" loading="lazy"></figure>
   </div>
   <div class="nosotros-txt" data-aparece>
     <span class="rotulo">Por qué INVITÁ</span>
-    <h2>El destino es la excusa. <span class="gris">Lo importante es la gente.</span></h2>
+    <h2>El destino es la excusa. <em class="acento">Lo importante es la gente.</em></h2>
     <p>No vendemos paquetes turísticos fríos. Creamos el espacio seguro para que conozcás gente nueva, compartás con tus amigos y te dejés guiar por expertos locales.</p>
     <ul class="valores">
       <li><span class="ico-circulo"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg></span>Anfitriones verificados</li>
@@ -130,7 +118,7 @@
 <section class="panel elementos" id="elementos" data-aparece>
   <div class="el-izq">
     <div class="pills" id="elTabs" role="tablist" aria-label="Elementos"></div>
-    <h2 class="el-titulo">Cinco elementos.<br><span class="gris">Un solo lugar.</span></h2>
+    <h2 class="el-titulo">Cinco elementos. <em class="acento">Un solo lugar.</em></h2>
     <div class="el-info" id="elInfo">
       <span class="el-etiqueta" id="elEtiqueta"></span>
       <h3 id="elFrase"></h3>
@@ -153,7 +141,7 @@
 <!-- ============ EXPERIENCIAS ============ -->
 <section class="experiencias" id="explora">
   <div class="sec-cabeza" data-aparece>
-    <h2>Tu próxima historia<br><span class="gris">ya tiene fecha.</span></h2>
+    <h2>Tu próxima historia <em class="acento">ya tiene fecha.</em></h2>
     <div class="pills" id="filtros" role="tablist" aria-label="Filtrar por elemento">
       <button class="on" data-f="todos">Todas</button>
       <button data-f="fuego">Fuego</button>
@@ -170,7 +158,7 @@
 <section class="panel pasos" id="como" data-aparece>
   <div class="pasos-cabeza">
     <span class="rotulo">Cómo funciona</span>
-    <h2>Tres pasos <span class="gris">y ya estás en ruta.</span></h2>
+    <h2>Tres pasos <em class="acento">y ya estás en ruta.</em></h2>
   </div>
   <ol class="pasos-lista">
     <li><span class="paso-num">01</span><h3>Elegí tu elemento</h3><p>Filtrá por la energía que buscás hoy y mirá quién más va a la salida.</p></li>
@@ -182,7 +170,7 @@
 <!-- ============ ANFITRIONES ============ -->
 <section class="anfitriones" id="anfitriones">
   <div class="sec-cabeza" data-aparece>
-    <h2>¿Con quién vas?<br><span class="gris">Guías que conocen el camino.</span></h2>
+    <h2>¿Con quién vas? <em class="acento">Guías que conocen el camino.</em></h2>
     <div class="el-nav">
       <button class="btn-circulo btn-circulo-borde" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="btn-circulo btn-circulo-borde" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -207,7 +195,7 @@
 <section class="b2b" id="unite" data-aparece>
   <div class="b2b-txt">
     <span class="rotulo rotulo-claro">Para guías y agencias</span>
-    <h2>¿Tenés una ruta increíble? <span class="gris-claro">Llená tus cupos sin perseguir clientes.</span></h2>
+    <h2>¿Tenés una ruta increíble? Llená tus cupos <em class="acento">sin perseguir clientes.</em></h2>
     <p>Unite a INVITÁ como Anfitrión Pionero. Nosotros ponemos la plataforma, los pagos seguros y a los exploradores; vos te enfocás en guiar.</p>
     <ul class="b2b-lista">
       <li>Cobros automatizados</li>
@@ -215,7 +203,7 @@
       <li>Cero costos fijos: solo ganamos cuando vos vendés</li>
     </ul>
     <div class="fila-btn">
-      <button class="btn btn-blanco" data-toast="¡Gracias! Pronto abrimos las postulaciones de Anfitriones Pioneros.">Postularme como anfitrión</button>
+      <button class="btn btn-naranja" data-toast="¡Gracias! Pronto abrimos las postulaciones de Anfitriones Pioneros.">Postularme como anfitrión</button>
       <span class="btn-circulo btn-circulo-blanco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
   </div>
@@ -226,9 +214,9 @@
 <section class="cierre" data-aparece>
   <img src="img/santamaria2.webp" alt="Exploradora sobre un mar de nubes" loading="lazy">
   <div class="cierre-txt">
-    <h2>Las mejores historias no se cuentan en la oficina.<br>Armá tu plan hoy.</h2>
+    <h2>Las mejores historias no se cuentan en la oficina. <em class="acento">Armá tu plan hoy.</em></h2>
     <div class="fila-btn">
-      <a href="#explora" class="btn btn-blanco">Explorar experiencias</a>
+      <a href="#explora" class="btn btn-naranja">Explorar experiencias</a>
       <a href="#explora" class="btn-circulo btn-circulo-blanco" aria-label="Explorar experiencias"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
@@ -273,6 +261,6 @@
 
 <script src="js/datos.js?v=3"></script>
 <script src="js/reserva.js?v=3"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
