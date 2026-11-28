@@ -5,42 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INVITÁ — Lo importante es la gente</title>
 <meta name="description" content="El marketplace de aventuras verificadas en Guatemala. Volcanes, vuelos, lagos, selva y cultura con los mejores anfitriones locales.">
-<meta name="theme-color" content="#F2F3F5">
-<link rel="preload" href="fonts/relationship.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="theme-color" content="#F8FAFC">
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css?v=9">
+<link rel="stylesheet" href="css/estilos.css?v=10">
 </head>
-<body data-el="fuego">
+<body>
 
-<div class="marco">
-
-<!-- ============ NAV ============ -->
+<!-- ============ ENCABEZADO ============ -->
 <header class="nav" id="nav">
-  <a href="#inicio" class="logo" aria-label="INVITÁ, inicio">INVIT<span class="logo-a">A<i class="tilde"></i></span></a>
-  <nav class="nav-menu" aria-label="Principal">
-    <a href="#inicio" class="activo">Inicio</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#elementos">Elementos</a>
-    <a href="#explora">Experiencias</a>
-    <a href="#anfitriones">Anfitriones</a>
-    <a href="#unite">Para guías</a>
-  </nav>
-  <div class="nav-acciones">
-    <a href="#explora" class="btn btn-naranja">Reservar</a>
-    <button class="nav-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  <div class="nav-fila">
+    <a href="#inicio" class="logo" aria-label="INVITÁ, inicio">INVIT<span class="logo-a">A<i class="tilde"></i></span></a>
+    <form class="nav-buscar" id="navBuscar" role="search" autocomplete="off" aria-hidden="true">
+      <input type="search" placeholder="Buscá un volcán, lago o ruta" aria-label="Buscar experiencias" tabindex="-1">
+      <button type="submit" class="btn btn-naranja btn-sm" tabindex="-1">Buscar</button>
+    </form>
+    <div class="nav-acciones">
+      <a href="#unite" class="nav-accion"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Publicá tu experiencia</span></a>
+      <button class="nav-accion" data-toast="El inicio de sesión llega pronto."><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Iniciar sesión</span></button>
+    </div>
   </div>
+  <nav class="nav-menu" aria-label="Principal">
+    <a href="#elementos">Los 5 elementos</a>
+    <a href="#destinos">Destinos</a>
+    <a href="#salidas">Experiencias</a>
+    <a href="#como">Cómo funciona</a>
+    <a href="#anfitriones">Anfitriones</a>
+  </nav>
 </header>
-<div class="menu-movil" id="menuMovil">
-  <a href="#nosotros">Nosotros</a>
-  <a href="#elementos">Elementos</a>
-  <a href="#explora">Experiencias</a>
-  <a href="#anfitriones">Anfitriones</a>
-  <a href="#unite">Para guías</a>
-</div>
 
-<main>
-<!-- ============ HERO: título + buscador ============ -->
-<section class="hero" id="inicio">
+<main id="inicio">
+<!-- ============ HERO ============ -->
+<section class="hero">
   <h1>Alguien ya planeó la aventura. <em class="acento">Vos solo llegá.</em></h1>
   <form class="buscar" id="buscar" role="search" autocomplete="off">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -49,162 +44,117 @@
   </form>
 </section>
 
-<!-- ============ FILA: POR ELEMENTO ============ -->
-<section class="fila" aria-labelledby="tFilaEl">
-  <h2 class="fila-titulo" id="tFilaEl">Explorá por elemento</h2>
-  <div class="fila-pista" id="filaElementos"></div>
+<div class="contenedor">
+
+<!-- ============ POR ELEMENTO ============ -->
+<section class="bloque" id="elementos">
+  <h2 class="bloque-titulo">Explorá por elemento</h2>
+  <div class="pista pista-5" id="filaElementos"></div>
 </section>
 
-<!-- ============ FILA: DESTINOS ============ -->
-<section class="fila" aria-labelledby="tFilaDest">
-  <h2 class="fila-titulo" id="tFilaDest">Destinos que la mara ama</h2>
-  <div class="fila-pista" id="filaDestinos"></div>
+<!-- ============ DESTINOS ============ -->
+<section class="bloque" id="destinos">
+  <h2 class="bloque-titulo">Destinos que la mara ama</h2>
+  <div class="pista pista-6" id="filaDestinos"></div>
 </section>
 
-<!-- ============ NOSOTROS ============ -->
-<section class="nosotros" id="nosotros">
-  <div class="collage" data-aparece>
-    <figure><img src="img/quemado.webp" alt="Exploradores en la cima del Cerro Quemado" loading="lazy"></figure>
-    <figure><img src="img/chuiraxamolo1.jpeg" alt="Vista desde el mirador Chuiraxamoló" loading="lazy"></figure>
-    <figure class="ancha"><img src="img/toliman.webp" alt="Volcán Tolimán sobre el Lago de Atitlán" loading="lazy"></figure>
+<!-- ============ SALIDAS ============ -->
+<section class="bloque" id="salidas">
+  <div class="bloque-cabeza">
+    <h2 class="bloque-titulo">Salidas que se llenan rápido</h2>
+    <div class="flechas"><button class="flecha" data-pista="pistaSalidas" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="flecha" data-pista="pistaSalidas" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
-  <div class="nosotros-txt" data-aparece>
-    <span class="rotulo">Por qué INVITÁ</span>
-    <h2>El destino es la excusa. <em class="acento">Lo importante es la gente.</em></h2>
-    <p>No vendemos paquetes turísticos fríos. Creamos el espacio seguro para que conozcás gente nueva, compartás con tus amigos y te dejés guiar por expertos locales.</p>
-    <ul class="valores">
-      <li><span class="ico-circulo"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg></span>Anfitriones verificados</li>
-      <li><span class="ico-circulo"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Reserva 100% segura</li>
-      <li><span class="ico-circulo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.5 14c2.2.2 3.6 1.5 4 4"/></svg></span>Solo o en grupo</li>
-      <li><span class="ico-circulo"><svg viewBox="0 0 24 24"><path d="M2.5 20 9 9l4 6 2.5-3.5L21.5 20z"/><circle cx="17" cy="6" r="2"/></svg></span>Hecho en Guatemala</li>
-    </ul>
-  </div>
+  <p class="aviso-busqueda" id="aviso" hidden></p>
+  <div class="pista pista-4" id="pistaSalidas"></div>
 </section>
 
-<!-- ============ LOS 5 ELEMENTOS ============ -->
-<section class="panel elementos" id="elementos" data-aparece>
-  <div class="el-izq">
-    <div class="pills" id="elTabs" role="tablist" aria-label="Elementos"></div>
-    <h2 class="el-titulo">Cinco elementos. <em class="acento">Un solo lugar.</em></h2>
-    <div class="el-info" id="elInfo">
-      <span class="el-etiqueta" id="elEtiqueta"></span>
-      <h3 id="elFrase"></h3>
-      <p id="elDesc"></p>
-      <ul class="el-acts" id="elActs"></ul>
-    </div>
-    <div class="el-nav">
-      <button class="btn-circulo btn-circulo-borde" id="elPrev" aria-label="Elemento anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="btn-circulo btn-circulo-borde" id="elSig" aria-label="Elemento siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <a href="#explora" class="el-link" id="elLink">Ver experiencias</a>
-    </div>
+<!-- ============ CON LA MARA ============ -->
+<section class="bloque">
+  <div class="bloque-cabeza">
+    <h2 class="bloque-titulo">Para ir con la mara</h2>
+    <div class="flechas"><button class="flecha" data-pista="pistaMara" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="flecha" data-pista="pistaMara" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
-  <div class="el-fotos" id="elFotos">
-    <figure class="ef-grande"><img alt=""><figcaption></figcaption></figure>
-    <figure class="ef-chica"><img alt=""><figcaption></figcaption></figure>
-    <figure class="ef-chica"><img alt=""><figcaption></figcaption></figure>
-  </div>
+  <div class="pista pista-4" id="pistaMara"></div>
 </section>
 
-<!-- ============ EXPERIENCIAS ============ -->
-<section class="experiencias" id="explora">
-  <div class="sec-cabeza" data-aparece>
-    <h2>Tu próxima historia <em class="acento">ya tiene fecha.</em></h2>
-    <div class="pills" id="filtros" role="tablist" aria-label="Filtrar por elemento">
-      <button class="on" data-f="todos">Todas</button>
-      <button data-f="fuego">Fuego</button>
-      <button data-f="aire">Aire</button>
-      <button data-f="agua">Agua</button>
-      <button data-f="tierra">Tierra</button>
-      <button data-f="eter">Éter</button>
-    </div>
+<!-- ============ BENEFICIOS ============ -->
+<section class="bloque beneficios" id="como">
+  <h2 class="bloque-titulo bloque-titulo-centro">El destino es la excusa. Lo importante es la gente.</h2>
+  <div class="ben-grid">
+    <article class="ben">
+      <span class="ben-ico" style="--c:#10B981"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg></span>
+      <h3>Anfitriones verificados</h3>
+      <p>Validamos identidad, experiencia y equipo de seguridad de cada guía antes de que publique su primera ruta.</p>
+    </article>
+    <article class="ben">
+      <span class="ben-ico" style="--c:#F97316"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <h3>Reserva 100% segura</h3>
+      <p>Pagás fácil y sin transferencias a ciegas. Tu dinero está protegido hasta que la experiencia se realiza.</p>
+    </article>
+    <article class="ben">
+      <span class="ben-ico" style="--c:#0284C7"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.5 14c2.2.2 3.6 1.5 4 4"/></svg></span>
+      <h3>Para ir solo o en grupo</h3>
+      <p>¿Tus amigos cancelaron? Sumate a salidas abiertas y conocé exploradores con tu misma energía.</p>
+    </article>
   </div>
-  <div class="grid-exp" id="gridExp"></div>
-</section>
-
-<!-- ============ CÓMO FUNCIONA ============ -->
-<section class="panel pasos" id="como" data-aparece>
-  <div class="pasos-cabeza">
-    <span class="rotulo">Cómo funciona</span>
-    <h2>Tres pasos <em class="acento">y ya estás en ruta.</em></h2>
-  </div>
-  <ol class="pasos-lista">
-    <li><span class="paso-num">01</span><h3>Elegí tu elemento</h3><p>Filtrá por la energía que buscás hoy y mirá quién más va a la salida.</p></li>
-    <li><span class="paso-num">02</span><h3>Reservá seguro</h3><p>Pagás con tarjeta o transferencia. INVITÁ resguarda tu dinero hasta que la experiencia se realiza.</p></li>
-    <li><span class="paso-num">03</span><h3>Llegá y conocé a la mara</h3><p>Buscá el banderín naranja en el punto de encuentro. Del resto se encarga tu anfitrión.</p></li>
-  </ol>
 </section>
 
 <!-- ============ ANFITRIONES ============ -->
-<section class="anfitriones" id="anfitriones">
-  <div class="sec-cabeza" data-aparece>
-    <h2>¿Con quién vas? <em class="acento">Guías que conocen el camino.</em></h2>
-    <div class="el-nav">
-      <button class="btn-circulo btn-circulo-borde" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="btn-circulo btn-circulo-borde" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
+<section class="bloque" id="anfitriones">
+  <div class="bloque-cabeza">
+    <h2 class="bloque-titulo">¿Con quién vas?</h2>
+    <div class="flechas"><button class="flecha" data-pista="pistaAnf" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="flecha" data-pista="pistaAnf" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
-  <div class="anf-pista" id="anfPista">
-    <article class="anf-card anf-agencia">
-      <div class="anf-logo"><img src="img/alatorre-logo.png" alt="Logo de A La Torre GT"></div>
-      <span class="sello sello-pionero">Miembro fundador</span>
-      <h3>A La Torre GT</h3>
-      <p>Expediciones volcánicas desde la Ciudad de Guatemala. Historial verificado desde el lanzamiento.</p>
-      <div class="anf-stats"><div><b>+1,200</b><small>exploradores</small></div><div><b>4.9</b><small>calificación</small></div><div><b>18</b><small>rutas</small></div></div>
-    </article>
-    <article class="anf-card"><img src="img/jef1.webp" alt="Jef, guía de montaña" loading="lazy"><div class="anf-info"><span class="sello sello-elite">Élite</span><h3>Jef</h3><small>Guía líder · A La Torre GT</small></div></article>
-    <article class="anf-card"><img src="img/natalia1.webp" alt="Natalia, guía de montaña" loading="lazy"><div class="anf-info"><span class="sello sello-verde">Verificada</span><h3>Natalia</h3><small>Guía · A La Torre GT</small></div></article>
-    <article class="anf-card"><img src="img/pablo1.webp" alt="Pablo, guía de montaña" loading="lazy"><div class="anf-info"><span class="sello sello-pionero">Pionero</span><h3>Pablo</h3><small>Fundador · A La Torre GT</small></div></article>
-    <article class="anf-card"><img src="img/rony1.webp" alt="Rony, guía de bosque" loading="lazy"><div class="anf-info"><span class="sello sello-verde">Verificado</span><h3>Rony</h3><small>Guía de bosque · A La Torre GT</small></div></article>
+  <div class="pista pista-5" id="pistaAnf">
+    <article class="anf"><figure class="anf-fig-logo"><img src="img/alatorre-logo.png" alt="Logo de A La Torre GT"></figure><b>A La Torre GT</b><small><span class="sello sello-pionero">Pionero</span> ★ 4.9 · +1,200 exploradores</small></article>
+    <article class="anf"><figure><img src="img/jef1.webp" alt="Jef" loading="lazy"></figure><b>Jef</b><small><span class="sello sello-elite">Élite</span> Guía líder</small></article>
+    <article class="anf"><figure><img src="img/natalia1.webp" alt="Natalia" loading="lazy"></figure><b>Natalia</b><small><span class="sello sello-verde">Verificada</span> Ascensos nocturnos</small></article>
+    <article class="anf"><figure><img src="img/pablo1.webp" alt="Pablo" loading="lazy"></figure><b>Pablo</b><small><span class="sello sello-pionero">Pionero</span> Rutas ocultas</small></article>
+    <article class="anf"><figure><img src="img/rony1.webp" alt="Rony" loading="lazy"></figure><b>Rony</b><small><span class="sello sello-verde">Verificado</span> Bosque nuboso</small></article>
   </div>
 </section>
 
-<!-- ============ B2B ============ -->
-<section class="b2b" id="unite" data-aparece>
-  <div class="b2b-txt">
-    <span class="rotulo rotulo-claro">Para guías y agencias</span>
-    <h2>¿Tenés una ruta increíble? Llená tus cupos <em class="acento">sin perseguir clientes.</em></h2>
-    <p>Unite a INVITÁ como Anfitrión Pionero. Nosotros ponemos la plataforma, los pagos seguros y a los exploradores; vos te enfocás en guiar.</p>
-    <ul class="b2b-lista">
-      <li>Cobros automatizados</li>
-      <li>Perfil verificado con el logo de tu agencia</li>
-      <li>Cero costos fijos: solo ganamos cuando vos vendés</li>
-    </ul>
-    <div class="fila-btn">
+<!-- ============ PARA GUÍAS ============ -->
+<section class="bloque" id="unite">
+  <div class="banner">
+    <div class="banner-txt">
+      <span class="banner-rotulo">Para guías y agencias</span>
+      <h2>¿Tenés una ruta increíble? Llená tus cupos sin perseguir clientes.</h2>
+      <p>Cobros automatizados, perfil verificado con el logo de tu agencia y cero costos fijos: solo ganamos cuando vos vendés.</p>
       <button class="btn btn-naranja" data-toast="¡Gracias! Pronto abrimos las postulaciones de Anfitriones Pioneros.">Postularme como anfitrión</button>
-      <span class="btn-circulo btn-circulo-blanco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
+    <figure class="banner-foto"><img src="img/rostromaya4.webp" alt="Guía en un mirador al amanecer" loading="lazy"></figure>
   </div>
-  <figure class="b2b-foto"><img src="img/rostromaya4.webp" alt="Guía en un mirador al amanecer" loading="lazy"></figure>
 </section>
 
-<!-- ============ CIERRE ============ -->
-<section class="cierre" data-aparece>
-  <img src="img/santamaria2.webp" alt="Exploradora sobre un mar de nubes" loading="lazy">
-  <div class="cierre-txt">
-    <h2>Las mejores historias no se cuentan en la oficina. <em class="acento">Armá tu plan hoy.</em></h2>
-    <div class="fila-btn">
-      <a href="#explora" class="btn btn-naranja">Explorar experiencias</a>
-      <a href="#explora" class="btn-circulo btn-circulo-blanco" aria-label="Explorar experiencias"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </div>
+<!-- ============ LISTAS CON PESTAÑAS ============ -->
+<section class="bloque" id="listas">
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="0" role="tab">Destinos populares</button>
+    <button data-tab="1" role="tab">Por elemento</button>
+    <button data-tab="2" role="tab">Experiencias destacadas</button>
   </div>
+  <div class="tabs-panel" id="tabsPanel"></div>
 </section>
+
+</div>
 </main>
 
 <!-- ============ FOOTER ============ -->
 <footer class="pie">
-  <div class="pie-marca">
-    <a href="#inicio" class="logo">INVIT<span class="logo-a">A<i class="tilde"></i></span></a>
-    <p>Lo importante es la gente.</p>
+  <div class="contenedor">
+    <div class="pie-top">
+      <div class="pie-marca">
+        <a href="#inicio" class="logo">INVIT<span class="logo-a">A<i class="tilde"></i></span></a>
+        <p>Lo importante es la gente.<br>Hecho en Guatemala.</p>
+      </div>
+      <div><h4>Exploradores</h4><a href="#salidas">Experiencias</a><a href="#elementos">Los 5 elementos</a><a href="#destinos">Destinos</a><a href="#como">Reserva segura</a></div>
+      <div><h4>Anfitriones</h4><a href="#unite">Publicá tu experiencia</a><a href="#anfitriones">Niveles e insignias</a><a href="#unite">Anfitrión Pionero</a></div>
+      <div><h4>Legal</h4><a href="#">Términos y condiciones</a><a href="#">Privacidad</a><a href="#">Protocolo de seguridad</a></div>
+    </div>
+    <div class="pie-base"><span>© 2026 INVITÁ</span><span>Lo importante es la mara.</span></div>
   </div>
-  <div class="pie-cols">
-    <div><h4>Exploradores</h4><a href="#explora">Experiencias</a><a href="#elementos">Los 5 elementos</a><a href="#como">Cómo funciona</a></div>
-    <div><h4>Anfitriones</h4><a href="#unite">Publicá tu experiencia</a><a href="#anfitriones">Niveles e insignias</a></div>
-    <div><h4>Legal</h4><a href="#">Términos y condiciones</a><a href="#">Privacidad</a></div>
-  </div>
-  <div class="pie-base"><span>© 2026 INVITÁ · Hecho en Guatemala</span><span>Lo importante es la mara.</span></div>
 </footer>
-
-</div>
 
 <!-- ============ RESERVA ============ -->
 <div class="rv" id="rv" aria-hidden="true">
@@ -226,8 +176,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/datos.js?v=3"></script>
-<script src="js/reserva.js?v=3"></script>
-<script src="js/main.js?v=9"></script>
+<script src="js/datos.js?v=10"></script>
+<script src="js/reserva.js?v=10"></script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>
