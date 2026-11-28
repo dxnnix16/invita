@@ -44,11 +44,11 @@ const ELEMENTOS = [
 const EL = Object.fromEntries(ELEMENTOS.map(e => [e.id, e]));
 
 const EXPERIENCIAS = [
-  { id: 'acatenango', titulo: 'Campamento en el Volcán Acatenango', el: ['fuego', 'tierra'], img: 'img/acatenango.webp',
-    anfitrion: 'A La Torre GT', nivel: 'pionero', rating: 4.9, resenas: 812, duracion: '2 días · 1 noche', precio: 650, anticipo: 200,
+  { id: 'acatenango', titulo: 'Volcán Acatenango: atardecer, amanecer o camping', el: ['fuego', 'tierra'], img: 'img/acatenango.webp',
+    anfitrion: 'A La Torre GT', nivel: 'pionero', rating: 4.9, resenas: 812, duracion: '1 a 2 días', precio: 150, anticipo: 75,
     cupos: 14, tomados: 11, lugar: 'Sale de Ciudad de Guatemala' },
-  { id: 'pacaya', titulo: 'Noche de lava en el Pacaya', el: ['fuego'], img: 'img/momento7.webp',
-    anfitrion: 'A La Torre GT', nivel: 'pionero', rating: 4.8, resenas: 342, duracion: '9 horas', precio: 300, anticipo: 100,
+  { id: 'pacaya', titulo: 'Volcán de Pacaya: campos de lava y malvaviscos', el: ['fuego'], img: 'img/momento7.webp',
+    anfitrion: 'A La Torre GT', nivel: 'pionero', rating: 4.8, resenas: 342, duracion: '1 día', precio: 150, anticipo: 75,
     cupos: 16, tomados: 7, lugar: 'San Vicente Pacaya' },
   { id: 'parapente', titulo: 'Parapente sobre el Lago de Atitlán', el: ['aire', 'agua'], img: 'img/santamaria.webp',
     anfitrion: 'Vuelo Libre Atitlán', nivel: 'verificado', rating: 4.9, resenas: 128, duracion: '25 min de vuelo', precio: 1100, anticipo: 400,
@@ -63,13 +63,13 @@ const EXPERIENCIAS = [
     anfitrion: 'Remo Lento', nivel: 'elite', rating: 4.9, resenas: 157, duracion: '3 horas', precio: 220, anticipo: 80,
     cupos: 10, tomados: 3, lugar: 'San Pedro La Laguna' },
   { id: 'semuc', titulo: 'Ruta oculta a Semuc Champey', el: ['tierra', 'agua'], img: 'img/momento3.webp',
-    anfitrion: 'Selva Adentro', nivel: 'verificado', rating: 4.7, resenas: 96, duracion: '3 días', precio: 890, anticipo: 300,
+    anfitrion: 'Selva Adentro', nivel: 'verificado', rating: 4.7, resenas: 96, duracion: '3 días · 2 noches', precio: 780, anticipo: 300,
     cupos: 12, tomados: 8, lugar: 'Lanquín, Alta Verapaz' },
   { id: 'antigua', titulo: 'Antigua viva: cocina y cultura', el: ['eter'], img: 'img/momento2.webp',
     anfitrion: 'Casa Comal', nivel: 'verificado', rating: 4.9, resenas: 241, duracion: '5 horas', precio: 280, anticipo: 100,
     cupos: 10, tomados: 6, lugar: 'Antigua Guatemala' },
-  { id: 'tikal', titulo: 'Amanecer en Tikal', el: ['eter', 'tierra'], img: 'img/momento6.webp',
-    anfitrion: 'A La Torre GT', nivel: 'pionero', rating: 4.9, resenas: 188, duracion: '4 días', precio: 1450, anticipo: 500,
+  { id: 'tikal', titulo: 'Tikal, Flores, Cráter Azul y Río Dulce', el: ['eter', 'tierra'], img: 'img/momento6.webp',
+    anfitrion: 'A La Torre GT', nivel: 'pionero', rating: 4.9, resenas: 188, duracion: '4 días · 3 noches', precio: 1450, anticipo: 500,
     cupos: 12, tomados: 9, lugar: 'Flores, Petén' }
 ];
 const EXP = Object.fromEntries(EXPERIENCIAS.map(e => [e.id, e]));

@@ -41,7 +41,7 @@
     const badge = libres <= 3 ? `<span class="prod-badge">Quedan ${libres} cupos</span>`
       : x.nivel === 'pionero' ? '<span class="prod-badge prod-badge-verde">Anfitrión Pionero</span>' : '';
     return `<article class="prod" data-id="${x.id}">
-      <button class="prod-boton" data-abrir-reserva="${x.id}" aria-label="Reservar ${esc(x.titulo)}"></button>
+      <a class="prod-boton" href="experiencia.html?id=${x.id}" aria-label="Ver ${esc(x.titulo)}"></a>
       <figure><img src="${x.img}" alt="" loading="lazy">${badge}
         <button class="prod-fav${favs.includes(x.id) ? ' on' : ''}" data-fav="${x.id}" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
       </figure>
@@ -74,7 +74,6 @@
       toast(on ? 'Guardada en tus favoritos' : 'Quitada de favoritos');
       return;
     }
-    const r = e.target.closest('[data-abrir-reserva]'); if (r) Reserva.abrir(r.dataset.abrirReserva);
   });
 
   /* ---------- Flechas de los carruseles ---------- */
@@ -123,9 +122,13 @@
   function pintarTab(i) {
     $$('.tabs button').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
     panel.innerHTML = LISTAS[i]().map(([t, s, id]) => id
-      ? `<button type="button" data-abrir-reserva="${id}"><b>${esc(t)}</b><small>${esc(s)}</small></button>`
+      ? `<a href="experiencia.html?id=${id}"><b>${esc(t)}</b><small>${esc(s)}</small></a>`
       : `<button type="button" data-buscar="${esc(t)}"><b>${esc(t)}</b><small>${esc(s)}</small></button>`).join('');
   }
   $('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) pintarTab(+b.dataset.tab); });
   pintarTab(0);
+
+  /* ---------- Búsqueda que llega desde otra página (?q=) ---------- */
+  const qInicial = new URLSearchParams(location.search).get('q');
+  if (qInicial) { formHero.querySelector('input').value = qInicial; setTimeout(() => buscar(qInicial), 50); }
 })();

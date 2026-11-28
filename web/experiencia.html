@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiencia — INVITÁ</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/estilos.css?v=12">
+</head>
+<body class="pagina-detalle">
+
+<header class="nav solida" id="nav">
+  <div class="nav-fila">
+    <a href="index.html" class="logo" aria-label="INVITÁ, inicio">INVIT<span class="logo-a">A<i class="tilde"></i></span></a>
+    <form class="nav-buscar visible" action="index.html" role="search" autocomplete="off">
+      <input type="search" name="q" placeholder="Buscá un volcán, lago o ruta" aria-label="Buscar experiencias">
+      <button type="submit" class="btn btn-naranja btn-sm">Buscar</button>
+    </form>
+    <div class="nav-acciones">
+      <a href="index.html#unite" class="nav-accion"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Publicá tu experiencia</span></a>
+      <button class="nav-accion" data-toast="El inicio de sesión llega pronto."><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Iniciar sesión</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="contenedor det" id="det">
+  <nav class="migas" id="migas" aria-label="Ruta de navegación"></nav>
+
+  <header class="det-cabeza">
+    <div id="detEls" class="det-els"></div>
+    <h1 id="detTitulo"></h1>
+    <div class="det-meta" id="detMeta"></div>
+  </header>
+
+  <section class="galeria" id="galeria" aria-label="Fotos"></section>
+
+  <div class="det-grid">
+    <div class="det-main">
+      <ul class="datos" id="datos"></ul>
+
+      <section class="det-sec">
+        <h2>Lo más destacado</h2>
+        <ul class="lista-check" id="destacados"></ul>
+      </section>
+
+      <section class="det-sec">
+        <h2>Sobre esta salida</h2>
+        <p class="det-resumen" id="resumen"></p>
+      </section>
+
+      <section class="det-sec" id="secModalidades">
+        <h2>Elegí tu modalidad</h2>
+        <div class="modos" id="modos"></div>
+      </section>
+
+      <section class="det-sec">
+        <h2>Itinerario y mapa</h2>
+        <div class="itin-grid">
+          <ol class="itin" id="itinerario"></ol>
+          <div class="mapa-caja">
+            <div class="mapa" id="mapa" aria-label="Mapa de la ruta"></div>
+            <ul class="mapa-leyenda">
+              <li><i class="ley-salida"></i>Punto de salida</li>
+              <li><i class="ley-parada"></i>Parada</li>
+              <li><i class="ley-destino"></i>Destino</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="det-sec">
+        <h2>Puntos de salida</h2>
+        <ul class="puntos" id="puntos"></ul>
+      </section>
+
+      <section class="det-sec">
+        <h2>Qué incluye</h2>
+        <div class="incluye-grid">
+          <ul class="lista-check" id="incluye"></ul>
+          <ul class="lista-x" id="noIncluye"></ul>
+        </div>
+      </section>
+
+      <section class="det-sec">
+        <h2>Qué llevar</h2>
+        <ul class="chips" id="llevar"></ul>
+      </section>
+
+      <section class="det-sec">
+        <h2>Antes de reservar</h2>
+        <ul class="lista-info" id="restricciones"></ul>
+        <div class="protocolo" id="protocolo"></div>
+      </section>
+
+      <section class="det-sec">
+        <h2>Tu anfitrión</h2>
+        <div class="anfitrion" id="anfitrion"></div>
+      </section>
+
+      <section class="det-sec">
+        <h2>Reseñas</h2>
+        <div class="resenas" id="resenas"></div>
+      </section>
+    </div>
+
+    <!-- Caja de reserva (en celular se abre desde la barra inferior) -->
+    <aside class="caja-reserva" id="cajaReserva" aria-label="Reservar">
+      <div class="cr-cabeza">
+        <span class="cr-desde">Desde</span>
+        <b class="cr-precio" id="crPrecio"></b>
+        <span class="cr-por">por persona</span>
+        <button class="cr-cerrar" id="crCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+
+      <label class="cr-campo">
+        <span>Modalidad</span>
+        <select id="crModo"></select>
+      </label>
+      <label class="cr-campo">
+        <span>Punto de salida</span>
+        <select id="crPunto"></select>
+      </label>
+      <div class="cr-campo">
+        <span>Fecha</span>
+        <div class="cr-fechas" id="crFechas"></div>
+      </div>
+      <div class="cr-campo cr-fila">
+        <span>Exploradores</span>
+        <div class="stepper"><button type="button" id="crMenos" aria-label="Quitar uno">−</button><output id="crN">2</output><button type="button" id="crMas" aria-label="Agregar uno">+</button></div>
+      </div>
+
+      <div class="cr-total"><span id="crDetalle"></span><b id="crTotal"></b></div>
+      <button class="btn btn-naranja cr-boton" id="crReservar">Reservar</button>
+      <ul class="cr-garantias">
+        <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Tu pago queda protegido hasta la salida</li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg><span id="crCancel"></span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section class="bloque det-relacionados">
+    <h2 class="bloque-titulo">También te puede gustar</h2>
+    <div class="pista pista-4" id="relacionados"></div>
+  </section>
+</main>
+
+<!-- Barra inferior en celular -->
+<div class="barra-movil" id="barraMovil">
+  <div><small>Desde</small><b id="bmPrecio"></b><small>por persona</small></div>
+  <button class="btn btn-naranja" id="bmAbrir">Ver fechas</button>
+</div>
+<div class="cr-fondo" id="crFondo"></div>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-base"><span>© 2026 INVITÁ · Hecho en Guatemala</span><span>Lo importante es la gente.</span></div>
+  </div>
+</footer>
+
+<!-- ============ CHECKOUT ============ -->
+<div class="ck" id="ck" aria-hidden="true">
+  <div class="ck-fondo" data-ck-cerrar></div>
+  <section class="ck-hoja" role="dialog" aria-modal="true" aria-labelledby="ckTitulo">
+    <header class="ck-cabeza">
+      <button class="ck-icono" id="ckAtras" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ck-titulos"><b id="ckTitulo">Completá tu reserva</b><small id="ckPaso"></small></div>
+      <button class="ck-icono" data-ck-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="ck-barra"><i id="ckBarra"></i></div>
+    <div class="ck-cuerpo">
+      <div class="ck-contenido" id="ckContenido"></div>
+      <aside class="ck-resumen" id="ckResumen"></aside>
+    </div>
+    <footer class="ck-pie" id="ckPie"></footer>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/datos.js?v=12"></script>
+<script src="js/detalles.js?v=12"></script>
+<script src="js/checkout.js?v=12"></script>
+<script src="js/experiencia.js?v=12"></script>
+</body>
+</html>
